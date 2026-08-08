@@ -42,13 +42,18 @@ const connectDB = async () => {
 };
 
 // Middlewares (AFTER app declaration)
+const allowedOrigins = process.env.CORS_ORIGINS
+  ? process.env.CORS_ORIGINS.split(',').map((o) => o.trim())
+  : [
+      "http://localhost:5173",
+      "http://localhost:3000",
+      "https://hostel-ui.vercel.app",
+      "https://hms-opal.vercel.app",
+      "https://hostel-management-client.onrender.com"
+    ];
+
 app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "https://hostel-ui.vercel.app",
-    "https://hms-opal.vercel.app",
-    "https://hostel-management-client.onrender.com"
-  ],
+  origin: allowedOrigins,
   credentials: true
 }));
 

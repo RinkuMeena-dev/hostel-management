@@ -1,15 +1,13 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useNavigate, Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Eye, EyeOff, Building2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../utils/AuthContext';
 import LoadingSpinner from '../../components/Common/LoadingSpinner';
-import api from '../../utils/api'; // custom axios instance
 
 const StudentRegister = () => {
-  const { login } = useAuth();
-  const navigate = useNavigate();
+  const { register: registerUser } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -35,11 +33,12 @@ const StudentRegister = () => {
         role: 'student' // explicitly set role
       };
 
-      const res = await api.post('/student/register', payload);
-
-      toast.success('Registration successful');
-      login(res.data); // assuming API returns token + user data
-      navigate('/student/dashboard');
+      const result = await registerUser(payload);
+      if (result.success) {
+        toast.success('Registration successful');
+      } else {
+        toast.error(result.error);
+      }
     } catch (error) {
       toast.error(error.response?.data?.message || 'Registration failed');
     } finally {

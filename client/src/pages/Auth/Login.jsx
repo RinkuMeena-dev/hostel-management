@@ -219,12 +219,12 @@ const Login = () => {
         <p className="text-sm text-gray-600">
           Developed with ❤️ by{' '}
           <a
-            href="https://www.linkedin.com/in/dwdjitendra/"
+            href="https://www.linkedin.com/in/rinku-meena-15a66a28b/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-blue-500 hover:text-blue-600 font-medium transition-colors"
           >
-           Jitendra
+           Rinku
           </a>
         </p>
       </div>

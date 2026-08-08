@@ -26,6 +26,7 @@ const Register = () => {
     setIsLoading(true);
     try {
       const result = await registerUser({
+        role: 'admin',
         name: data.name,
         email: data.email,
         password: data.password
